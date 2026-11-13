@@ -63,6 +63,13 @@ public class GameSessionService {
                 .toList();
     }
 
+    @Transactional(readOnly = true)
+    public PlayerStatsDto stats(Long playerId) {
+        Player player = playerService.getById(playerId);
+        return new PlayerStatsDto(player.getId(), player.getNickname(),
+                sessionRepository.findTotals(playerId), sessionRepository.findBestPerMode(playerId));
+    }
+
     private int clamp(int limit) {
         return Math.max(1, Math.min(limit, MAX_LIMIT));
     }

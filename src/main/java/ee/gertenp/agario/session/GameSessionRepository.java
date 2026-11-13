@@ -40,4 +40,21 @@ public interface GameSessionRepository extends JpaRepository<GameSession, Long> 
                                             @Param("modeId") Long modeId,
                                             @Param("excludedId") Long excludedId);
 
+    @Query("""
+            select new ee.gertenp.agario.session.PlayerTotals(
+                count(s), coalesce(max(s.maxMass), 0), coalesce(sum(s.foodEaten), 0),
+                coalesce(sum(s.cellsEaten), 0), coalesce(sum(s.timeAliveSeconds), 0),
+                coalesce(min(s.bestRank), 0))
+            from GameSession s where s.player.id = :playerId
+            """)
+    PlayerTotals findTotals(@Param("playerId") Long playerId);
+
+    @Query("""
+            select new ee.gertenp.agario.session.ModeBest(m.code, m.name, count(s), max(s.maxMass))
+            from GameSession s join s.gameMode m
+            where s.player.id = :playerId
+            group by m.id, m.code, m.name
+            order by m.id
+            """)
+    List<ModeBest> findBestPerMode(@Param("playerId") Long playerId);
 }

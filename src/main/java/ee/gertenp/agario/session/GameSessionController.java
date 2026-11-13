@@ -42,4 +42,8 @@ public class GameSessionController {
         return sessionService.recent(playerId, limit);
     }
 
+    @GetMapping("/stats")
+    public PlayerStatsDto stats(@PathVariable Long playerId) {
+        return sessionService.stats(playerId);
+    }
 }
