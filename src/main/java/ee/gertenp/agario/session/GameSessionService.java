@@ -34,9 +34,14 @@ public class GameSessionService {
         GameMode mode = gameModeRepository.findByCodeIgnoreCase(request.modeCode())
                 .orElseThrow(() -> new NotFoundException("Game mode " + request.modeCode() + " not found"));
 
+        OffsetDateTime endedAt = OffsetDateTime.now();
+        OffsetDateTime startedAt = request.startedAt().isAfter(endedAt)
+                ? endedAt.minusSeconds(request.timeAliveSeconds())
+                : request.startedAt();
+
         GameSession saved = sessionRepository.save(new GameSession(player, mode, request.finalMass(),
                 request.maxMass(), request.foodEaten(), request.cellsEaten(), request.timeAliveSeconds(),
-                request.bestRank(), request.startedAt(), OffsetDateTime.now()));
+                request.bestRank(), startedAt, endedAt));
 
         Integer previousBest = sessionRepository
                 .findBestMassExcluding(playerId, mode.getId(), saved.getId())
