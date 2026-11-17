@@ -12,14 +12,14 @@ public interface GameSessionRepository extends JpaRepository<GameSession, Long> 
     @Query("""
             select s from GameSession s join fetch s.gameMode
             where s.player.id = :playerId
-            order by s.maxMass desc
+            order by s.maxMass desc, s.timeAliveSeconds asc, s.endedAt asc
             """)
     List<GameSession> findBestByPlayer(@Param("playerId") Long playerId, Pageable pageable);
 
     @Query("""
             select s from GameSession s join fetch s.gameMode
             where s.player.id = :playerId and upper(s.gameMode.code) = upper(:modeCode)
-            order by s.maxMass desc
+            order by s.maxMass desc, s.timeAliveSeconds asc, s.endedAt asc
             """)
     List<GameSession> findBestByPlayerAndMode(@Param("playerId") Long playerId,
                                               @Param("modeCode") String modeCode,
