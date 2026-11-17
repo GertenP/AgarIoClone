@@ -30,6 +30,9 @@ public class GameSessionService {
 
     @Transactional
     public SubmitSessionResponse submit(Long playerId, SubmitSessionRequest request) {
+        if (request.finalMass() > request.maxMass()) {
+            throw new IllegalArgumentException("finalMass cannot be greater than maxMass");
+        }
         Player player = playerService.getById(playerId);
         GameMode mode = gameModeRepository.findByCodeIgnoreCase(request.modeCode())
                 .orElseThrow(() -> new NotFoundException("Game mode " + request.modeCode() + " not found"));

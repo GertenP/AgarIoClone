@@ -81,6 +81,12 @@ class GameSessionApiTest {
     }
 
     @Test
+    void rejectsFinalMassAboveMaxMass() throws Exception {
+        long playerId = createPlayer("Cheater");
+        submit(playerId, "EASY", 500, 100).andExpect(status().isBadRequest());
+    }
+
+    @Test
     void returnsNotFoundForUnknownPlayer() throws Exception {
         mockMvc.perform(get("/api/players/{id}/stats", 999_999))
                 .andExpect(status().isNotFound());
