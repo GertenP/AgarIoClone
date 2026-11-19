@@ -9,11 +9,17 @@ services:
       - "5432:5432"
     volumes:
       - db-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U agario -d agario"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
 
   app:
     build: .
     depends_on:
-      - db
+      db:
+        condition: service_healthy
     environment:
       DB_URL: jdbc:postgresql://db:5432/agario
       DB_USER: agario
