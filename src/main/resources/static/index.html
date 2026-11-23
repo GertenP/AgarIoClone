@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="et">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>agar.clone</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Ubuntu:wght@400;500;700&display=swap">
+    <link rel="icon" type="image/png" href="img/logo-icon.png">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<canvas id="game"></canvas>
+
+<div id="hud" class="hidden">
+    <div id="score">Score: <span id="score-value">0</span></div>
+    <div id="leaderboard">
+        <h3>Leaderboard</h3>
+        <ol id="leaderboard-list"></ol>
+    </div>
+    <canvas id="minimap" width="180" height="180"></canvas>
+    <div id="pause-overlay" class="hidden">Paused</div>
+</div>
+
+<div id="menu" class="overlay">
+    <div class="menu-grid">
+        <div class="col">
+            <section class="card profile-card">
+                <div class="profile-top">
+                    <div id="avatar" class="avatar">?</div>
+                    <div class="counters">
+                        <div class="counter" title="Games played">
+                            <span id="games-played">0</span>
+                            <i class="icon icon-games"></i>
+                        </div>
+                        <div class="counter" title="Best mass">
+                            <span id="best-mass">0</span>
+                            <i class="icon icon-mass"></i>
+                        </div>
+                    </div>
+                </div>
+                <div class="profile-name">
+                    <span id="player-name">Guest</span>
+                    <button id="logout" class="link hidden">change</button>
+                </div>
+                <div class="xp">
+                    <div class="xp-bar"><div id="xp-fill" class="xp-fill"></div><span id="xp-text">0/1000 XP</span></div>
+                    <div class="level-star"><span id="level">1</span></div>
+                </div>
+            </section>
+
+            <section class="card results-card">
+                <div class="tabs">
+                    <button class="tab active" data-tab="best"><i class="tab-icon icon-podium"></i>My Best</button>
+                    <button class="tab" data-tab="recent"><i class="tab-icon icon-clock"></i>Recent</button>
+                    <button class="tab" data-tab="stats"><i class="tab-icon icon-chart"></i>Stats</button>
+                </div>
+                <div id="tab-best" class="tab-content"></div>
+                <div id="tab-recent" class="tab-content hidden"></div>
+                <div id="tab-stats" class="tab-content hidden"></div>
+            </section>
+        </div>
+        <div class="col">
+            <section class="card main-card">
+                <h1 class="logo"><img src="img/logo-icon.png" alt=""><span class="logo-text">agar<span>.clone</span></span></h1>
+                <form id="login-form">
+                    <input id="nickname" type="text" maxlength="16" placeholder="Nick" autocomplete="off" required>
+                    <button type="submit" id="play" class="btn btn-play">Play</button>
+                </form>
+                <p id="login-error" class="error"></p>
+                <p class="instructions">
+                    Move your mouse to control your cell<br>
+                    Press <b>Space</b> to split<br>
+                    Press <b>W</b> to eject some mass<br>
+                    Press <b>P</b> to pause
+                </p>
+            </section>
+
+            <section class="card ad-card">
+                <span class="ad-label">AD</span>
+                <div class="ad-placeholder"></div>
+            </section>
+        </div>
+        <div class="col">
+            <section class="card modes-card">
+                <h2>Select Game Mode</h2>
+                <div id="mode-list" class="modes"></div>
+            </section>
+
+            <section class="card promo-card">
+                <div class="ad-placeholder"></div>
+            </section>
+        </div>
+    </div>
+</div>
+
+<div id="game-over" class="overlay hidden">
+    <div class="card over-card">
+        <h2>Game Over</h2>
+        <p id="new-best" class="new-best hidden">New personal best!</p>
+        <div class="stat-grid">
+            <div class="stat"><span id="go-food"></span><label>Food Eaten</label></div>
+            <div class="stat"><span id="go-max-mass"></span><label>Highest Mass</label></div>
+            <div class="stat"><span id="go-time"></span><label>Time Alive</label></div>
+            <div class="stat"><span id="go-cells"></span><label>Cells Eaten</label></div>
+            <div class="stat"><span id="go-rank"></span><label>Top Position</label></div>
+            <div class="stat"><span id="go-prev"></span><label>Previous Best</label></div>
+        </div>
+        <p id="save-error" class="error"></p>
+        <div class="buttons">
+            <button id="play-again" class="btn btn-play">Play Again</button>
+            <button id="to-menu" class="btn btn-cyan">Continue</button>
+        </div>
+    </div>
+</div>
+
+<script type="module" src="js/main.js"></script>
+</body>
+</html>
