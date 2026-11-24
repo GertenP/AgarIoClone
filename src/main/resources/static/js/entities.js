@@ -1,4 +1,4 @@
-export const START_MASS = 10;
+export const START_MASS = 20;
 export const MIN_SPLIT_MASS = 36;
 export const MIN_EJECT_MASS = 36;
 export const EJECT_COST = 16;
