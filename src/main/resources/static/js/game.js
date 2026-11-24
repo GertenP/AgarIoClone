@@ -72,7 +72,13 @@ export class Game {
         if (!this.running) {
             return;
         }
-        if (event.code === "KeyW") {
+        if (event.code === "Space") {
+            event.preventDefault();
+            if (!event.repeat) {
+                this.updatePlayerTarget();
+                this.world.split(this.world.player);
+            }
+        } else if (event.code === "KeyW") {
             this.ejecting = true;
         }
     }

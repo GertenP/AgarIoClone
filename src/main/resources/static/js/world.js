@@ -84,6 +84,31 @@ export class World {
         return new Food(Math.random() * this.size, Math.random() * this.size);
     }
 
+    split(owner) {
+        const cells = [...owner.cells].sort((a, b) => b.mass - a.mass);
+        for (const cell of cells) {
+            if (owner.cells.length >= MAX_CELLS) {
+                break;
+            }
+            if (cell.mass < MIN_SPLIT_MASS) {
+                continue;
+            }
+            const dx = owner.targetX - cell.x;
+            const dy = owner.targetY - cell.y;
+            const len = Math.hypot(dx, dy) || 1;
+            const half = cell.mass / 2;
+            cell.mass = half;
+            const piece = new Cell(owner, cell.x + (dx / len) * 2, cell.y + (dy / len) * 2, half);
+            const boost = 14 + massToRadius(half) * 0.12;
+            piece.boostX = (dx / len) * boost;
+            piece.boostY = (dy / len) * boost;
+            const mergeAt = this.now + mergeDelayMs(half * 2);
+            piece.mergeAt = mergeAt;
+            cell.mergeAt = Math.max(cell.mergeAt, mergeAt);
+            owner.cells.push(piece);
+        }
+    }
+
     eject(owner) {
         for (const cell of owner.cells) {
             if (cell.mass < MIN_EJECT_MASS) {
