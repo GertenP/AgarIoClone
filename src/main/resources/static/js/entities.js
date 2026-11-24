@@ -28,7 +28,7 @@ export function speedForMass(mass) {
 }
 
 export function mergeDelayMs(mass) {
-    return 15000;
+    return 10000 + mass * 20;
 }
 
 export function randomColor() {
