@@ -53,8 +53,16 @@ export class Renderer {
                 }
             }
         }
+        const virusesOnTop = [];
+        for (const virus of world.viruses) {
+            if (this.inView(virus, view, virus.radius)) {
+                virusesOnTop.push(virus);
+            }
+        }
+
         const drawables = [
             ...cells.map((cell) => ({ mass: cell.mass, draw: () => this.drawCell(ctx, cell, world.player) })),
+            ...virusesOnTop.map((virus) => ({ mass: virus.mass * 1.3, draw: () => this.drawVirus(ctx, virus) })),
         ];
         drawables.sort((a, b) => a.mass - b.mass);
         for (const item of drawables) {
@@ -132,5 +140,28 @@ export class Renderer {
             ctx.strokeText(text, cell.x, cell.y + fontSize * 0.85);
             ctx.fillText(text, cell.x, cell.y + fontSize * 0.85);
         }
+    }
+
+    drawVirus(ctx, virus) {
+        const r = virus.radius;
+        const spikes = 40;
+        ctx.beginPath();
+        for (let i = 0; i <= spikes * 2; i++) {
+            const angle = (Math.PI * i) / spikes;
+            const radius = i % 2 === 0 ? r : r * 0.92;
+            const px = virus.x + Math.cos(angle) * radius;
+            const py = virus.y + Math.sin(angle) * radius;
+            if (i === 0) {
+                ctx.moveTo(px, py);
+            } else {
+                ctx.lineTo(px, py);
+            }
+        }
+        ctx.closePath();
+        ctx.fillStyle = "rgba(51, 255, 51, 0.85)";
+        ctx.fill();
+        ctx.lineWidth = 5;
+        ctx.strokeStyle = "#22bb22";
+        ctx.stroke();
     }
 }

@@ -33,6 +33,10 @@ export class World {
         for (let i = 0; i < mode.foodCount; i++) {
             this.food.push(this.randomFood());
         }
+        for (let i = 0; i < mode.virusCount; i++) {
+            const pos = this.safePosition(150);
+            this.viruses.push(new Virus(pos.x, pos.y));
+        }
     }
 
     on(event, handler) {
@@ -143,11 +147,16 @@ export class World {
         }
         this.eatFood();
         this.eatEjected();
+        this.eatViruses();
         this.eatCells();
         this.cleanupDead(now);
         this.respawn(now);
         while (this.food.length < this.mode.foodCount) {
             this.food.push(this.randomFood());
+        }
+        while (this.viruses.length < this.mode.virusCount) {
+            const pos = this.safePosition(150);
+            this.viruses.push(new Virus(pos.x, pos.y));
         }
     }
 
@@ -253,6 +262,13 @@ export class World {
         for (let i = this.ejected.length - 1; i >= 0; i--) {
             const pellet = this.ejected[i];
             let eaten = false;
+            for (const virus of this.viruses) {
+                if (distance(pellet, virus) < virus.radius) {
+                    this.feedVirus(virus, pellet);
+                    eaten = true;
+                    break;
+                }
+            }
             if (!eaten) {
                 outer:
                 for (const owner of this.owners) {
@@ -274,6 +290,65 @@ export class World {
             if (eaten) {
                 this.ejected.splice(i, 1);
             }
+        }
+    }
+
+    feedVirus(virus, pellet) {
+        virus.fed += 1;
+        virus.mass += pellet.mass * 0.6;
+        if (virus.fed >= VIRUS_MAX_FEED) {
+            virus.fed = 0;
+            virus.mass = VIRUS_MASS;
+            const len = Math.hypot(pellet.vx, pellet.vy) || 1;
+            const child = new Virus(virus.x, virus.y);
+            child.vx = (pellet.vx / len) * 26;
+            child.vy = (pellet.vy / len) * 26;
+            this.viruses.push(child);
+        }
+    }
+
+    eatViruses() {
+        for (let v = this.viruses.length - 1; v >= 0; v--) {
+            const virus = this.viruses[v];
+            const vr = virus.radius;
+            let consumed = false;
+            for (const owner of this.owners) {
+                for (const cell of owner.cells) {
+                    if (cell.mass > virus.mass * 1.33 && distance(cell, virus) < cell.radius - vr * 0.4) {
+                        cell.mass += virus.mass;
+                        this.popCell(owner, cell);
+                        consumed = true;
+                        break;
+                    }
+                }
+                if (consumed) {
+                    break;
+                }
+            }
+            if (consumed) {
+                this.viruses.splice(v, 1);
+            }
+        }
+    }
+
+    popCell(owner, cell) {
+        const slots = MAX_CELLS - owner.cells.length;
+        if (slots <= 0) {
+            return;
+        }
+        const pieces = Math.min(slots, Math.max(3, Math.floor(cell.mass / 40)));
+        const pieceMass = cell.mass / (pieces + 1);
+        cell.mass = pieceMass;
+        const mergeAt = this.now + mergeDelayMs(pieceMass * (pieces + 1));
+        cell.mergeAt = Math.max(cell.mergeAt, mergeAt);
+        for (let i = 0; i < pieces; i++) {
+            const angle = (Math.PI * 2 * i) / pieces + Math.random() * 0.3;
+            const piece = new Cell(owner, cell.x, cell.y, pieceMass);
+            const boost = 10 + massToRadius(pieceMass) * 0.1;
+            piece.boostX = Math.cos(angle) * boost;
+            piece.boostY = Math.sin(angle) * boost;
+            piece.mergeAt = mergeAt;
+            owner.cells.push(piece);
         }
     }
 
