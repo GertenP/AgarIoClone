@@ -68,6 +68,7 @@ export class BotBrain {
         if (prey) {
             this.owner.targetX = prey.x;
             this.owner.targetY = prey.y;
+            this.trySplitKill(main, prey);
             return;
         }
 
@@ -120,5 +121,18 @@ export class BotBrain {
             }
         }
         return false;
+    }
+
+    trySplitKill(main, prey) {
+        if (this.owner.cells.length >= 2 || this.owner.cells.length >= MAX_CELLS) {
+            return;
+        }
+        if (main.mass < MIN_SPLIT_MASS || main.mass / 2 < prey.mass * EAT_RATIO) {
+            return;
+        }
+        const d = distance(main, prey);
+        if (d < main.radius * 3.5 && d > main.radius * 0.5 && Math.random() < 0.35 * this.courage) {
+            this.world.split(this.owner);
+        }
     }
 }
