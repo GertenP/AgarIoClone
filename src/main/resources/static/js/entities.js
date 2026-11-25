@@ -24,7 +24,7 @@ export function massToRadius(mass) {
 }
 
 export function speedForMass(mass) {
-    return 6.0 * Math.pow(mass, -0.22);
+    return 6.4 * Math.pow(mass, -0.22);
 }
 
 export function mergeDelayMs(mass) {
