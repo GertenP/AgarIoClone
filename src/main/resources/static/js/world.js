@@ -149,6 +149,7 @@ export class World {
         this.eatEjected();
         this.eatViruses();
         this.eatCells();
+        this.decay(dt);
         this.cleanupDead(now);
         this.respawn(now);
         while (this.food.length < this.mode.foodCount) {
@@ -384,6 +385,17 @@ export class World {
         }
         for (const owner of this.owners) {
             owner.cells = owner.cells.filter((cell) => cell.mass > 0);
+        }
+    }
+
+    decay(dt) {
+        const factor = DECAY_PER_SECOND * (dt / 60);
+        for (const owner of this.owners) {
+            for (const cell of owner.cells) {
+                if (cell.mass > DECAY_MIN_MASS) {
+                    cell.mass -= cell.mass * factor;
+                }
+            }
         }
     }
 
