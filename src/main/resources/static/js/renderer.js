@@ -70,6 +70,7 @@ export class Renderer {
         }
 
         ctx.restore();
+        this.drawMinimap(world, camera);
     }
 
     visibleBounds(camera) {
@@ -163,5 +164,22 @@ export class Renderer {
         ctx.lineWidth = 5;
         ctx.strokeStyle = "#22bb22";
         ctx.stroke();
+    }
+
+    drawMinimap(world, camera) {
+        const ctx = this.minimapCtx;
+        const size = this.minimap.width;
+        const scale = size / world.size;
+        ctx.clearRect(0, 0, size, size);
+        ctx.strokeStyle = "rgba(255, 255, 255, 0.4)";
+        ctx.lineWidth = 1;
+        const view = this.visibleBounds(camera);
+        ctx.strokeRect(view.left * scale, view.top * scale, (view.right - view.left) * scale, (view.bottom - view.top) * scale);
+        for (const cell of world.player.cells) {
+            ctx.beginPath();
+            ctx.arc(cell.x * scale, cell.y * scale, Math.max(2, cell.radius * scale), 0, Math.PI * 2);
+            ctx.fillStyle = world.player.color;
+            ctx.fill();
+        }
     }
 }
