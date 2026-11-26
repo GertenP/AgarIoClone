@@ -72,6 +72,13 @@ export class Game {
         if (!this.running) {
             return;
         }
+        if (event.code === "KeyP" || event.code === "Escape") {
+            this.togglePause();
+            return;
+        }
+        if (this.paused) {
+            return;
+        }
         if (event.code === "Space") {
             event.preventDefault();
             if (!event.repeat) {
@@ -80,6 +87,14 @@ export class Game {
             }
         } else if (event.code === "KeyW") {
             this.ejecting = true;
+        }
+    }
+
+    togglePause() {
+        this.paused = !this.paused;
+        this.pauseOverlay.classList.toggle("hidden", !this.paused);
+        if (!this.paused) {
+            this.lastFrame = performance.now();
         }
     }
 
