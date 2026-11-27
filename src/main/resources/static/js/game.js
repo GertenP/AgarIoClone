@@ -173,6 +173,12 @@ export class Game {
             }
             return li;
         });
+        if (rank > 10) {
+            const li = document.createElement("li");
+            li.textContent = `${rank}. ${this.world.player.name}`;
+            li.classList.add("me");
+            items.push(li);
+        }
         this.leaderboardList.replaceChildren(...items);
     }
 
