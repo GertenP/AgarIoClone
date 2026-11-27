@@ -62,6 +62,7 @@ export class BotBrain {
             const len = Math.hypot(fleeX, fleeY) || 1;
             this.owner.targetX = main.x + (fleeX / len) * 600;
             this.owner.targetY = main.y + (fleeY / len) * 600;
+            this.avoidWalls(main);
             return;
         }
 
@@ -133,6 +134,17 @@ export class BotBrain {
         const d = distance(main, prey);
         if (d < main.radius * 3.5 && d > main.radius * 0.5 && Math.random() < 0.35 * this.courage) {
             this.world.split(this.owner);
+        }
+    }
+
+    avoidWalls(main) {
+        const margin = main.radius + 50;
+        const size = this.world.size;
+        if (main.x < margin || main.x > size - margin) {
+            this.owner.targetY += main.y < size / 2 ? 400 : -400;
+        }
+        if (main.y < margin || main.y > size - margin) {
+            this.owner.targetX += main.x < size / 2 ? 400 : -400;
         }
     }
 }
