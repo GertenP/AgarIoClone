@@ -6,7 +6,8 @@ async function request(path, options = {}) {
     const text = await response.text();
     const body = text ? JSON.parse(text) : null;
     if (!response.ok) {
-        throw new Error(body?.message || `Request failed (${response.status})`);
+        const fieldMessage = body?.fieldErrors ? Object.values(body.fieldErrors)[0] : null;
+        throw new Error(fieldMessage || body?.message || `Request failed (${response.status})`);
     }
     return body;
 }
