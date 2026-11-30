@@ -7,7 +7,7 @@ import {
 import { BOT_NAMES, BotBrain } from "./bot.js";
 
 const BOOST_DECAY = 0.9;
-const BOT_RESPAWN_MS = 4000;
+const BOT_RESPAWN_MS = 2500;
 
 export class World {
     constructor(mode, playerName) {
