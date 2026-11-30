@@ -2,6 +2,7 @@ import { api } from "./api.js";
 import { Game } from "./game.js";
 
 const STORAGE_KEY = "agario.playerId";
+const MODE_KEY = "agario.mode";
 const XP_PER_LEVEL = 1000;
 
 const MODE_ART = {
@@ -16,7 +17,7 @@ const state = {
     player: null,
     stats: null,
     modes: [],
-    selectedMode: "NORMAL",
+    selectedMode: localStorage.getItem(MODE_KEY) || "NORMAL",
     activeTab: "best",
 };
 
@@ -161,6 +162,7 @@ function renderModes() {
         div.append(art, label, bots);
         div.addEventListener("click", () => {
             state.selectedMode = mode.code;
+            localStorage.setItem(MODE_KEY, mode.code);
             renderModes();
             if (state.activeTab === "best") {
                 loadTab("best");
