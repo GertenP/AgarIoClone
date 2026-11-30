@@ -77,6 +77,8 @@ function sessionTable(sessions, showRankColumn) {
 
 function statsTable(stats) {
     const t = stats.totals;
+    const perMode = stats.perMode.map((m) => `
+        <tr><td>${m.modeName}</td><td>${m.gamesPlayed}</td><td class="mass">${m.bestMass}</td></tr>`).join("");
     return `
         <table class="summary">
             <tr><td>Games played</td><td>${t.gamesPlayed}</td></tr>
@@ -85,7 +87,8 @@ function statsTable(stats) {
             <tr><td>Food eaten</td><td>${t.totalFoodEaten}</td></tr>
             <tr><td>Cells eaten</td><td>${t.totalCellsEaten}</td></tr>
             <tr><td>Total time alive</td><td>${formatTime(t.totalTimeAliveSeconds)}</td></tr>
-        </table>`;
+        </table>
+        ${perMode ? `<h4>Per mode</h4><table><thead><tr><th>Mode</th><th>Games</th><th>Best</th></tr></thead><tbody>${perMode}</tbody></table>` : ""}`;
 }
 
 async function loadTab(tab) {
