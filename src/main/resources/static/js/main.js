@@ -36,7 +36,7 @@ function formatTime(seconds) {
 }
 
 function formatDate(iso) {
-    return new Date(iso).toLocaleDateString();
+    return new Date(iso).toLocaleString(undefined, { dateStyle: "short", timeStyle: "short" });
 }
 
 function show(element, visible) {
