@@ -2,6 +2,9 @@ import { EAT_RATIO, MAX_CELLS, MIN_SPLIT_MASS, VIRUS_MASS, distance } from "./en
 
 export const BOT_NAMES = [
     "Blobby", "Nom Nom", "Tallinn", "Pixel", "Sputnik", "Kringel", "Mochi", "Vortex", "Bubbles",
+    "Kana", "Ninja", "Doge", "Comet", "Pelmeen", "Atom", "Gulp", "Viking", "Sirup", "Hunter",
+    "Kilu", "Orbit", "Shadow", "Mango", "Rocket", "Plankton", "Titan", "Siil", "Nova", "Zigzag",
+    "Kohuke", "Echo", "Neutron", "Waffle", "Polar", "Blink", "Karu", "Rebel", "Saturn", "Puff",
 ];
 
 const THINK_INTERVAL_MS = 180;
