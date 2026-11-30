@@ -1,7 +1,7 @@
 import { World } from "./world.js";
 import { Renderer } from "./renderer.js";
 
-const EJECT_INTERVAL_MS = 120;
+const EJECT_INTERVAL_MS = 90;
 const LEADERBOARD_INTERVAL_MS = 400;
 
 export class Game {
