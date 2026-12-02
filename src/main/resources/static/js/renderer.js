@@ -1,6 +1,6 @@
 import { darker } from "./entities.js";
 
-const GRID_STEP = 40;
+const GRID_STEP = 50;
 
 export class Renderer {
     constructor(canvas, minimap) {
