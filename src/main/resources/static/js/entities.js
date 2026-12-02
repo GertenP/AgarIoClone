@@ -33,7 +33,7 @@ export function mergeDelayMs(mass) {
 
 export function randomColor() {
     const hue = Math.floor(Math.random() * 360);
-    return `hsl(${hue}, 70%, 50%)`;
+    return `hsl(${hue}, 75%, 55%)`;
 }
 
 export function darker(color) {
