@@ -35,6 +35,7 @@ export class Game {
     }
 
     start(mode, playerName) {
+        this.demo = false;
         this.world = new World(mode, playerName);
         this.stats = {
             startedAt: new Date(),
@@ -64,12 +65,28 @@ export class Game {
         requestAnimationFrame((time) => this.loop(time, token));
     }
 
+    startDemo(mode) {
+        this.demo = true;
+        this.world = new World(mode, "");
+        this.world.player.cells = [];
+        this.world.owners = this.world.owners.filter((owner) => owner !== this.world.player);
+        this.camera = { x: this.world.size / 2, y: this.world.size / 2, scale: 0.55 };
+        this.paused = false;
+        this.pauseOverlay.classList.add("hidden");
+        this.running = true;
+        this.simTime = 0;
+        this.lastFrame = performance.now();
+        const token = {};
+        this.loopToken = token;
+        requestAnimationFrame((time) => this.loop(time, token));
+    }
+
     stop() {
         this.running = false;
     }
 
     handleKeyDown(event) {
-        if (!this.running) {
+        if (!this.running || this.demo) {
             return;
         }
         if (event.code === "KeyP" || event.code === "Escape") {
@@ -105,6 +122,15 @@ export class Game {
         const elapsed = Math.min(time - this.lastFrame, 50);
         this.lastFrame = time;
 
+        if (this.demo) {
+            this.simTime += elapsed;
+            this.world.update(elapsed / (1000 / 60), this.simTime);
+            this.followLeader(elapsed);
+            this.renderer.render(this.world, this.camera);
+            requestAnimationFrame((next) => this.loop(next, token));
+            return;
+        }
+
         if (!this.paused) {
             this.simTime += elapsed;
             this.updatePlayerTarget();
@@ -124,6 +150,18 @@ export class Game {
             return;
         }
         requestAnimationFrame((next) => this.loop(next, token));
+    }
+
+    followLeader(elapsed) {
+        const leader = this.world.owners.reduce((best, owner) =>
+            (!best || owner.totalMass > best.totalMass ? owner : best), null);
+        if (!leader || leader.cells.length === 0) {
+            return;
+        }
+        const center = leader.center;
+        const follow = Math.min(1, elapsed / 1500);
+        this.camera.x += (center.x - this.camera.x) * follow;
+        this.camera.y += (center.y - this.camera.y) * follow;
     }
 
     updatePlayerTarget() {

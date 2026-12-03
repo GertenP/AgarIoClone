@@ -184,6 +184,7 @@ function showMenu() {
     }
     renderModes();
     refreshPlayer();
+    game.startDemo(currentMode());
 }
 
 function startGame() {
