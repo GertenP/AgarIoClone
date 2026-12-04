@@ -118,26 +118,3 @@ flowchart LR
     H --> I[Game over screen]
     G -->|GET sessions/best, recent, stats| J[Menu: my best results]
 ```
-
-## Useful queries
-
-Personal best per mode:
-
-```sql
-SELECT m.code, MAX(s.max_mass) AS best_mass, COUNT(*) AS games
-FROM game_sessions s
-JOIN game_modes m ON m.id = s.game_mode_id
-WHERE s.player_id = :playerId
-GROUP BY m.id, m.code
-ORDER BY m.id;
-```
-
-Top 10 results of a player:
-
-```sql
-SELECT s.*
-FROM game_sessions s
-WHERE s.player_id = :playerId
-ORDER BY s.max_mass DESC, s.time_alive_seconds ASC
-LIMIT 10;
-```
