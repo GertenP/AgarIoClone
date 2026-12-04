@@ -104,6 +104,21 @@ Indexes:
 | `game_sessions.player_id`    | `players.id`     | many to one | CASCADE   |
 | `game_sessions.game_mode_id` | `game_modes.id`  | many to one | RESTRICT  |
 
+## Data flow
+
+```mermaid
+flowchart LR
+    A[Enter nickname] -->|POST /api/players| B[(players)]
+    B --> C[Choose mode]
+    C -->|GET /api/game-modes| D[(game_modes)]
+    C --> E[Play in browser]
+    E -->|cell eaten| F[POST /api/players/id/sessions]
+    F --> G[(game_sessions)]
+    G -->|compare with previous max_mass| H{New personal best?}
+    H --> I[Game over screen]
+    G -->|GET sessions/best, recent, stats| J[Menu: my best results]
+```
+
 ## Useful queries
 
 Personal best per mode:
