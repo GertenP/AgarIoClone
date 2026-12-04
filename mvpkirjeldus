@@ -1,0 +1,9 @@
+Teen Agar.io clone.
+MVP-s on:
+- Liikumine ja kasvamine (söömine)
+- Jagunemine (on võimalik splittida end)
+- Viirused (rohelised pallid, mis lõhuvad kasutajat)
+- botid (jälitavad väiksemaid ja põgenevad suuremate kasutajate eest)
+- Mängu statistika (leaderboard jne)
+Tech Stack:
+Spring Boot, PostgreSQL, Docker ja JavaScript
