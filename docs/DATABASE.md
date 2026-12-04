@@ -2,6 +2,44 @@
 
 PostgreSQL 17, schema managed by Flyway (`src/main/resources/db/migration`).
 
+## ER diagram
+
+```mermaid
+erDiagram
+    PLAYERS ||--o{ GAME_SESSIONS : plays
+    GAME_MODES ||--o{ GAME_SESSIONS : "played in"
+
+    PLAYERS {
+        BIGINT id PK
+        VARCHAR(16) nickname UK "NOT NULL"
+        TIMESTAMPTZ created_at "NOT NULL, default now"
+    }
+
+    GAME_MODES {
+        BIGINT id PK
+        VARCHAR(20) code UK "EASY | NORMAL | HARD"
+        VARCHAR(50) name "NOT NULL"
+        INTEGER map_size "1000..10000"
+        INTEGER bot_count ">= 0"
+        INTEGER food_count ">= 0"
+        INTEGER virus_count ">= 0"
+    }
+
+    GAME_SESSIONS {
+        BIGINT id PK
+        BIGINT player_id FK "-> players.id, ON DELETE CASCADE"
+        BIGINT game_mode_id FK "-> game_modes.id"
+        INTEGER final_mass "NOT NULL"
+        INTEGER max_mass "NOT NULL, >= final_mass"
+        INTEGER food_eaten "default 0"
+        INTEGER cells_eaten "default 0"
+        INTEGER time_alive_seconds "NOT NULL"
+        INTEGER best_rank ">= 1"
+        TIMESTAMPTZ started_at "NOT NULL"
+        TIMESTAMPTZ ended_at "NOT NULL, default now"
+    }
+```
+
 ## Tables
 
 ### `players`
