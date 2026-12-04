@@ -62,7 +62,7 @@ export class Renderer {
 
         const drawables = [
             ...cells.map((cell) => ({ mass: cell.mass, draw: () => this.drawCell(ctx, cell, world.player) })),
-            ...virusesOnTop.map((virus) => ({ mass: virus.mass * 1.3, draw: () => this.drawVirus(ctx, virus) })),
+            ...virusesOnTop.map((virus) => ({ mass: virus.mass, draw: () => this.drawVirus(ctx, virus) })),
         ];
         drawables.sort((a, b) => a.mass - b.mass);
         for (const item of drawables) {
