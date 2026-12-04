@@ -42,6 +42,18 @@ mvn test
 - Three difficulty modes (Easy, Normal, Hard) stored in the database
 - Saved games, personal best detection per mode, "My best", "Recent" and "Stats" views
 
+## API
+
+| Method | Path                                         | Description                       |
+|--------|----------------------------------------------|-----------------------------------|
+| POST   | `/api/players`                               | Get or create player by nickname  |
+| GET    | `/api/players/{id}`                          | Player info                       |
+| GET    | `/api/game-modes`                            | Available modes                   |
+| POST   | `/api/players/{id}/sessions`                 | Save finished game                |
+| GET    | `/api/players/{id}/sessions/best?mode=&limit=` | Best results                    |
+| GET    | `/api/players/{id}/sessions/recent?limit=`   | Latest games                      |
+| GET    | `/api/players/{id}/stats`                    | Totals and best per mode          |
+
 ## Database
 
 See [docs/DATABASE.md](docs/DATABASE.md).
